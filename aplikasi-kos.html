@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aplikasi Pencari Kos Mahasiswa</title>
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --primary-hover: #1d4ed8;
+            --bg-color: #f3f4f6;
+            --card-bg: #ffffff;
+            --text-color: #1f2937;
+            --border-color: #e5e7eb;
+            --success-color: #10b981;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 20px auto;
+            padding: 0 15px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: var(--primary-color);
+            color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 1.8rem;
+            letter-spacing: 1px;
+        }
+
+        section {
+            background: var(--card-bg);
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            border: 1px solid var(--border-color);
+        }
+
+        h2 {
+            font-size: 1.3rem;
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        /* Form Elements */
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        select, input[type="text"], input[type="number"], input[type="date"], input[type="tel"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .radio-group, .checkbox-group {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 5px;
+        }
+
+        .radio-group label, .checkbox-group label {
+            font-weight: normal;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        button {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background-color: var(--primary-hover);
+        }
+
+        button.secondary {
+            background-color: var(--success-color);
+        }
+        
+        button.secondary:hover {
+            background-color: #059669;
+        }
+
+        /* Table */
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+        }
+
+        tr:hover {
+            background-color: #f8fafc;
+        }
+
+        .btn-sm {
+            padding: 6px 12px;
+            font-size: 0.85rem;
+            margin: 0;
+        }
+
+        /* Detail Section */
+        .detail-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .detail-item strong {
+            display: block;
+            color: #6b7280;
+            font-size: 0.9rem;
+        }
+
+        .facility-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .facility-list li::before {
+            content: "✓";
+            color: var(--success-color);
+            font-weight: bold;
+            margin-right: 8px;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px;
+            background-color: #1f2937;
+            color: #d1d5db;
+            margin-top: 40px;
+        }
+
+        footer a {
+            color: #9ca3af;
+            text-decoration: none;
+            margin: 0 10px;
+        }
+
+        footer a:hover {
+            color: white;
+        }
+
+        footer p {
+            margin-top: 15px;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .detail-grid {
+                grid-template-columns: 1fr;
+            }
+            .radio-group, .checkbox-group {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>APLIKASI PENCARI KOS MAHASISWA</h1>
+    </header>
+
+    <!-- PENCARIAN KOS -->
+    <section id="pencarian">
+        <h2>Pencarian Kos</h2>
+        <form>
+            <div class="form-group">
+                <label>Kampus Tujuan:</label>
+                <select>
+                    <option>Universitas Jambi</option>
+                    <option>UIN Sultan Thaha Saifuddin</option>
+                    <option>Politeknik Jambi</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Jenis Kos:</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="jenis" value="putra"> Putra</label>
+                    <label><input type="radio" name="jenis" value="putri"> Putri</label>
+                    <label><input type="radio" name="jenis" value="campuran" checked> Campuran</label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Kisaran Harga:</label>
+                <select>
+                    <option>Semua Harga</option>
+                    <option>< Rp 500.000</option>
+                    <option>Rp 500.000 - Rp 1.000.000</option>
+                    <option>> Rp 1.000.000</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Fasilitas:</label>
+                <div class="checkbox-group">
+                    <label><input type="checkbox" checked> WiFi</label>
+                    <label><input type="checkbox" checked> Kamar Mandi Dalam</label>
+                    <label><input type="checkbox" checked> Parkir</label>
+                    <label><input type="checkbox" checked> AC</label>
+                </div>
+            </div>
+
+            <button type="button">CARI KOS</button>
+        </form>
+    </section>
+
+    <!-- DAFTAR KOS TERSEDIA -->
+    <section id="daftar-kos">
+        <h2>Daftar Kos Tersedia</h2>
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nama Kos</th>
+                        <th>Tipe</th>
+                        <th>Harga</th>
+                        <th>Fasilitas Utama</th>
+                        <th>Kontak</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Kost Mahasiswa Putra & Putri Valencia</td>
+                        <td>Campuran</td>
+                        <td>Rp375.000/bulan</td>
+                        <td>Kasur, Lemari, Meja, KM Dalam, Parkir, Security</td>
+                        <td><button class="btn-sm">Hubungi</button></td>
+                    </tr>
+                    <tr>
+                        <td>EZ KOST Mendalo</td>
+                        <td>Putra/Putri</td>
+                        <td>Rp700.000–1.200.000/bulan</td>
+                        <td>KM Dalam, WiFi, Parkir</td>
+                        <td><button class="btn-sm">Hubungi</button></td>
+                    </tr>
+                    <tr>
+                        <td>Kost Ananda Mendalo</td>
+                        <td>Putri</td>
+                        <td>Rp600.000–1.000.000/bulan</td>
+                        <td>Dekat Kampus</td>
+                        <td><button class="btn-sm">Hubungi</button></td>
+                    </tr>
+                    <tr>
+                        <td>Kost Tentram Mendalo</td>
+                        <td>Putri</td>
+                        <td>Rp600.000–900.000/bulan</td>
+                        <td>Lingkungan Mahasiswa</td>
+                        <td><button class="btn-sm">Hubungi</button></td>
+                    </tr>
+                    <tr>
+                        <td>Felli Kost Unja Mendalo</td>
+                        <td>Putri</td>
+                        <td>Rp600.000–900.000/bulan</td>
+                        <td>Dekat UNJA Mendalo</td>
+                        <td><button class="btn-sm">Hubungi</button></td>
+                    </tr>
+                    <tr>
+                        <td>Kos Putri Ar-Raudhoh</td>
+                        <td>Putri</td>
+                        <td>Rp500.000–800.000/bulan</td>
+                        <td>Kos Khusus Mahasiswi</td>
+                        <td><button class="btn-sm">Hubungi</button></td>
+                    </tr>
+                    <tr>
+                        <td>Kurnia Kost Putri</td>
+                        <td>Putri</td>
+                        <td>Rp500.000–800.000/bulan</td>
+                        <td>Dekat Kampus</td>
+                        <td><button class="btn-sm">Hubungi</button></td>
+                    </tr>
+                    <tr>
+                        <td>Kost Tiga Putra</td>
+                        <td>Putra</td>
+                        <td>Rp500.000–800.000/bulan</td>
+                        <td>Parkir</td>
+                        <td><button class="btn-sm">Hubungi</button></td>
+                    </tr>
+                    <tr>
+                        <td>Kost Mendalo Al-Madinah 1</td>
+                        <td>Putra</td>
+                        <td>Rp500.000–900.000/bulan</td>
+                        <td>Dekat Kampus</td>
+                        <td><button class="btn-sm">Hubungi</button></td>
+                    </tr>
+                    <tr>
+                        <td>Kost Green House</td>
+                        <td>Putra/Putri</td>
+                        <td>Rp600.000–1.000.000/bulan</td>
+                        <td>Parkir</td>
+                        <td><button class="btn-sm">Hubungi</button></td>
+                    </tr>
+                    <tr>
+                        <td>ZiZI KOS</td>
+                        <td>Putra/Putri</td>
+                        <td>Rp600.000–1.000.000/bulan</td>
+                        <td>Fasilitas Dasar</td>
+                        <td><button class="btn-sm">Hubungi</button></td>
+                    </tr>
+                    <tr>
+                        <td>KOSTAN</td>
+                        <td>Putra/Putri</td>
+                        <td>Rp500.000–900.000/bulan</td>
+                        <td>Kamar Mahasiswa</td>
+                        <td><button class="btn-sm">Hubungi</button></td>
+                    </tr>
+                    <tr>
+                        <td>Gratia Guesthouse</td>
+                        <td>Campuran</td>
+                        <td>Rp800.000–1.500.000/bulan</td>
+                        <td>Kamar Lengkap</td>
+                        <td><button class="btn-sm">Hubungi</button></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- DETAIL KOS -->
+    <section id="detail-kos">
+        <h2>Detail Kos</h2>
+        <div class="detail-grid">
+            <div>
+                <div class="detail-item" style="margin-bottom: 15px;">
+                    <strong>Nama Kos</strong>
+                    <span style="font-size: 1.2rem; font-weight: bold;">Kost Mahasiswa Putra & Putri Valencia</span>
+                </div>
+                <div class="detail-item" style="margin-bottom: 15px;">
+                    <strong>Tipe</strong>
+                    <span>Campuran</span>
+                </div>
+                <div class="detail-item" style="margin-bottom: 15px;">
+                    <strong>Harga</strong>
+                    <span style="color: var(--primary-color); font-weight: bold; font-size: 1.1rem;">Rp375.000/Bulan</span><br>
+                    <span style="font-size: 0.9rem; color: #6b7280;">atau Rp4.500.000/Tahun</span>
+                </div>
+                <div class="detail-item" style="margin-bottom: 15px;">
+                    <strong>Alamat</strong>
+                    <span>Mendalo Darat, Muaro Jambi</span>
+                </div>
+                <div class="detail-item">
+                    <strong>Kontak</strong>
+                    <span>📞 0821-7937-9559</span><br>
+                    <span>💬 WhatsApp : 0813-1903-9921</span>
+                </div>
+            </div>
+            <div>
+                <strong>Fasilitas:</strong>
+                <ul class="facility-list">
+                    <li>Kasur</li>
+                    <li>Lemari</li>
+                    <li>Meja Belajar</li>
+                    <li>Kipas Angin</li>
+                    <li>Kamar Mandi Dalam</li>
+                    <li>Air dan Listrik Termasuk</li>
+                    <li>Parkir Motor dan Mobil</li>
+                    <li>Security</li>
+                </ul>
+                <div class="action-buttons">
+                    <button type="button">💬 CHAT PEMILIK</button>
+                    <button type="button" class="secondary">📅 BOOKING SEKARANG</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FORM BOOKING -->
+    <section id="form-booking">
+        <h2>Form Booking</h2>
+        <form>
+            <div class="form-group">
+                <label for="nama">Nama Lengkap:</label>
+                <input type="text" id="nama" placeholder="Masukkan nama lengkap Anda">
+            </div>
+            <div class="form-group">
+                <label for="hp">Nomor HP:</label>
+                <input type="tel" id="hp" placeholder="Contoh: 08123456789">
+            </div>
+            <div class="detail-grid">
+                <div class="form-group">
+                    <label for="tgl_masuk">Tanggal Masuk:</label>
+                    <input type="date" id="tgl_masuk">
+                </div>
+                <div class="form-group">
+                    <label for="durasi">Durasi Sewa:</label>
+                    <select id="durasi">
+                        <option>1 Bulan</option>
+                        <option>3 Bulan</option>
+                        <option>6 Bulan</option>
+                        <option>1 Tahun</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Metode Pembayaran:</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="pembayaran" value="transfer"> Transfer Bank</label>
+                    <label><input type="radio" name="pembayaran" value="ewallet"> E-Wallet</label>
+                    <label><input type="radio" name="pembayaran" value="langsung"> Bayar Langsung</label>
+                </div>
+            </div>
+            <button type="button" class="secondary">KIRIM BOOKING</button>
+        </form>
+    </section>
+
+    <!-- DASHBOARD PEMILIK KOS -->
+    <section id="dashboard-pemilik">
+        <h2>Dashboard Pemilik Kos</h2>
+        <button type="button" style="margin-bottom: 20px;">+ TAMBAH KOS</button>
+        <form>
+            <div class="form-group">
+                <label for="nama_kos">Nama Kos:</label>
+                <input type="text" id="nama_kos" placeholder="Nama kos-kosan">
+            </div>
+            <div class="form-group">
+                <label>Jenis Kos:</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="jenis_baru" value="putra"> Putra</label>
+                    <label><input type="radio" name="jenis_baru" value="putri"> Putri</label>
+                    <label><input type="radio" name="jenis_baru" value="campuran"> Campuran</label>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="harga_baru">Harga (per bulan):</label>
+                <input type="number" id="harga_baru" placeholder="Contoh: 500000">
+            </div>
+            <div class="form-group">
+                <label for="fasilitas_baru">Fasilitas (pisahkan dengan koma):</label>
+                <input type="text" id="fasilitas_baru" placeholder="WiFi, AC, Kamar Mandi Dalam">
+            </div>
+            <div class="form-group">
+                <label for="kontak_baru">Kontak:</label>
+                <input type="tel" id="kontak_baru" placeholder="Nomor WhatsApp pemilik">
+            </div>
+            <button type="button">SIMPAN DATA KOS</button>
+        </form>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div>
+            <a href="#">Tentang Kami</a> | 
+            <a href="#">Bantuan</a> | 
+            <a href="#">FAQ</a> | 
+            <a href="#">Kontak</a>
+        </div>
+        <p>&copy; 2026 Aplikasi Pencari Kos Mahasiswa. All rights reserved.</p>
+    </footer>
+</div>
+
+</body>
+</html>
